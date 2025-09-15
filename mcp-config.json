@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fis-course-agent": {
+      "command": "python3",
+      "args": ["fis-mcp-agent.py"],
+      "env": {},
+      "description": "FIS World Cup course data extraction agent"
+    }
+  }
+}

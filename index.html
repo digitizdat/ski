@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Ski Racing - FIS ICR Compliant</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #87CEEB, #4682B4);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #canvas {
+            display: block;
+        }
+        
+        #canvas.racing {
+            cursor: none;
+        }
+
+        #ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #disciplineMenu {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            pointer-events: all;
+            color: white;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        #disciplineMenu h1 {
+            margin-top: 0;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .discipline-btn {
+            display: block;
+            width: 250px;
+            margin: 15px auto;
+            padding: 15px;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .discipline-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .discipline-info {
+            font-size: 12px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        .venue-selector {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .venue-selector select {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 14px;
+        }
+
+        .venue-selector option {
+            background: #333;
+            color: white;
+        }
+
+        .venue-info {
+            font-size: 11px;
+            margin-top: 5px;
+            color: #FFD700;
+            text-align: left;
+        }
+
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .discipline-section {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .discipline-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        #gameHUD {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 18px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            pointer-events: none;
+        }
+
+        #speedometer {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        #courseInspection {
+            display: none;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            width: 90vw;
+            max-width: 800px;
+            color: white;
+            position: fixed;
+            top: 5vh;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .course-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #courseVenueName {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 5px;
+        }
+
+        #courseDiscipline {
+            font-size: 16px;
+            color: #87CEEB;
+            text-transform: uppercase;
+        }
+
+        .course-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .stat-label {
+            color: #ccc;
+        }
+
+        .course-profile {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        #courseFlyoverCanvas {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            background: rgba(0, 0, 0, 0.8);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .flyover-controls {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .course-sections {
+            margin: 15px 0;
+        }
+
+        .course-sections h3, .course-profile h3, .course-conditions h3 {
+            color: #FFD700;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 3px;
+            font-size: 16px;
+        }
+
+        .section-item {
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            border-left: 3px solid #FFD700;
+        }
+
+        .course-conditions {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .inspection-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 20px;
+        }
+
+        .inspection-controls button {
+            flex: 1;
+        }
+
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        #raceResults {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            display: none;
+            pointer-events: all;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="canvas"></canvas>
+        
+        <div id="ui">
+            <div id="disciplineMenu">
+                <h1>🎿 Alpine Ski Racing</h1>
+                <p>Select your discipline and venue from the FIS World Cup calendar:</p>
+                
+                <div class="disciplines-grid">
+                    <div class="discipline-section">
+                        <div class="discipline-title">Downhill (DH)</div>
+                        <div class="discipline-info">Min 800m vertical drop • 40-60 gates • High speed</div>
+                        <div class="venue-selector">
+                            <select id="downhillVenueSelect" onchange="updateVenueInfo('downhill', this)">
+                                <option value="">Loading venues...</option>
+                            </select>
+                            <div id="downhillVenueInfo" class="venue-info"></div>
+                        </div>
+                        <button class="discipline-btn" onclick="startRaceWithVenue('downhill')">
+                            Start Downhill Race
+                        </button>
+                    </div>
+                    
+                    <div class="discipline-section">
+                        <div class="discipline-title">Super Giant Slalom (Super G)</div>
+                        <div class="discipline-info">Min 400m vertical drop • 35+ gates • Technical speed</div>
+                        <div class="venue-selector">
+                            <select id="superGVenueSelect" onchange="updateVenueInfo('superG', this)">
+                                <option value="">Loading venues...</option>
+                            </select>
+                            <div id="superGVenueInfo" class="venue-info"></div>
+                        </div>
+                        <button class="discipline-btn" onclick="startRaceWithVenue('superG')">
+                            Start Super G Race
+                        </button>
+                    </div>
+                    
+                    <div class="discipline-section">
+                        <div class="discipline-title">Giant Slalom (GS)</div>
+                        <div class="discipline-info">Min 250m vertical drop • 56+ gates • Technical turns</div>
+                        <div class="venue-selector">
+                            <select id="giantSlalomVenueSelect" onchange="updateVenueInfo('giantSlalom', this)">
+                                <option value="">Loading venues...</option>
+                            </select>
+                            <div id="giantSlalomVenueInfo" class="venue-info"></div>
+                        </div>
+                        <button class="discipline-btn" onclick="startRaceWithVenue('giantSlalom')">
+                            Start Giant Slalom Race
+                        </button>
+                    </div>
+                    
+                    <div class="discipline-section">
+                        <div class="discipline-title">Slalom (SL)</div>
+                        <div class="discipline-info">Min 140m vertical drop • 55+ gates • Quick turns</div>
+                        <div class="venue-selector">
+                            <select id="slalomVenueSelect" onchange="updateVenueInfo('slalom', this)">
+                                <option value="">Loading venues...</option>
+                            </select>
+                            <div id="slalomVenueInfo" class="venue-info"></div>
+                        </div>
+                        <button class="discipline-btn" onclick="startRaceWithVenue('slalom')">
+                            Start Slalom Race
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gameHUD" class="hidden">
+                <div>Discipline: <span id="currentDiscipline"></span></div>
+                <div>Time: <span id="raceTime">0.00</span>s</div>
+                <div>Gates: <span id="gateCount">0</span>/<span id="totalGates">0</span></div>
+                <div>Penalties: <span id="penalties">0</span>s</div>
+            </div>
+
+            <div id="speedometer" class="hidden">
+                <div style="font-size: 24px; font-weight: bold;"><span id="speed">0</span></div>
+                <div style="font-size: 12px;">km/h</div>
+            </div>
+
+            <div id="instructions" class="hidden">
+                <div><strong>Controls:</strong></div>
+                <div>WASD - Steer and lean</div>
+                <div>Mouse - Look around</div>
+                <div>Space - Jump</div>
+                <div>ESC - Menu</div>
+            </div>
+
+            <div id="courseInspection">
+                <h2>🎿 Course Inspection</h2>
+                <div id="courseOverview">
+                    <div class="course-header">
+                        <div id="courseVenueName"></div>
+                        <div id="courseDiscipline"></div>
+                    </div>
+                    
+                    <div class="course-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Vertical Drop:</span>
+                            <span id="courseVerticalDrop"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Course Length:</span>
+                            <span id="courseLengthStat"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Gates:</span>
+                            <span id="courseTotalGates"></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Max Gradient:</span>
+                            <span id="courseMaxGradient"></span>
+                        </div>
+                    </div>
+
+                    <div class="course-profile">
+                        <h3>Course Flyover</h3>
+                        <canvas id="courseFlyoverCanvas" width="700" height="300"></canvas>
+                        <div class="flyover-controls" style="pointer-events: all;">
+                            <button id="playFlyover" class="discipline-btn" style="margin: 10px 5px; width: auto; display: inline-block; pointer-events: all;">▶️ Play Flyover</button>
+                            <button id="resetFlyover" class="discipline-btn" style="margin: 10px 5px; width: auto; display: inline-block; pointer-events: all;">🔄 Reset View</button>
+                            <button id="startRaceFromFlyover" class="discipline-btn" style="margin: 10px 5px; width: auto; display: inline-block; pointer-events: all; background: linear-gradient(135deg, #28a745, #20c997); font-weight: bold;">🎿 Start Race</button>
+                        </div>
+                    </div>
+
+                    <div class="course-sections">
+                        <h3>Key Sections</h3>
+                        <div id="courseSectionsList"></div>
+                    </div>
+
+                    <div class="course-conditions">
+                        <h3>Conditions</h3>
+                        <div id="courseWeather"></div>
+                        <div id="courseSnow"></div>
+                    </div>
+                </div>
+                
+                <div class="inspection-controls">
+                    <button class="discipline-btn" onclick="showMenu()">Back to Menu</button>
+                    <button class="discipline-btn" onclick="startRaceFromInspection()">Start Race</button>
+                </div>
+            </div>
+
+            <div id="raceResults">
+                <h2>Race Complete!</h2>
+                <div id="finalTime"></div>
+                <div id="finalPenalties"></div>
+                <div id="totalTime"></div>
+                <button class="discipline-btn" onclick="showMenu()">Race Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/venue-manager.js"></script>
+    <script src="js/fis-equipment.js"></script>
+    <script src="js/terrain.js"></script>
+    <script src="js/course.js"></script>
+    <script src="js/skier.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

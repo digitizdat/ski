@@ -1,0 +1,335 @@
+{
+  "worldCupVenues": {
+    "downhill": [
+      {
+        "name": "Kitzbühel",
+        "country": "Austria",
+        "courseName": "Hahnenkamm",
+        "description": "The legendary Hahnenkamm, most feared downhill in the world",
+        "verticalDrop": 860,
+        "courseLength": 3312,
+        "maxGradient": 85,
+        "characteristics": ["steep", "icy", "technical", "legendary"]
+      },
+      {
+        "name": "Wengen",
+        "country": "Switzerland", 
+        "courseName": "Lauberhorn",
+        "description": "Longest downhill course in the world",
+        "verticalDrop": 1028,
+        "courseLength": 4270,
+        "maxGradient": 40,
+        "characteristics": ["long", "endurance", "jumps", "historic"]
+      },
+      {
+        "name": "Val Gardena Gröden",
+        "country": "Italy",
+        "courseName": "Saslong",
+        "description": "Famous Saslong course with spectacular jumps",
+        "verticalDrop": 850,
+        "courseLength": 3446,
+        "maxGradient": 63,
+        "characteristics": ["jumps", "speed", "technical", "scenic"]
+      },
+      {
+        "name": "Bormio",
+        "country": "Italy",
+        "courseName": "Stelvio",
+        "description": "Stelvio course with extreme terrain variations",
+        "verticalDrop": 1010,
+        "courseLength": 3270,
+        "maxGradient": 61,
+        "characteristics": ["steep", "varied", "challenging", "olympic"]
+      },
+      {
+        "name": "Garmisch-Partenkirchen",
+        "country": "Germany",
+        "courseName": "Kandahar",
+        "description": "Historic Kandahar downhill",
+        "verticalDrop": 941,
+        "courseLength": 3263,
+        "maxGradient": 92,
+        "characteristics": ["historic", "steep", "technical", "classic"]
+      },
+      {
+        "name": "Kvitfjell",
+        "country": "Norway",
+        "courseName": "Olympiabakken",
+        "description": "Olympic downhill course",
+        "verticalDrop": 844,
+        "courseLength": 2068,
+        "maxGradient": 51,
+        "characteristics": ["olympic", "fast", "wide", "modern"]
+      },
+      {
+        "name": "Beaver Creek",
+        "country": "USA",
+        "courseName": "Birds of Prey",
+        "description": "Birds of Prey downhill in Colorado",
+        "verticalDrop": 783,
+        "courseLength": 2637,
+        "maxGradient": 73,
+        "characteristics": ["altitude", "fast", "wide", "american"]
+      },
+      {
+        "name": "Val d'Isère",
+        "country": "France",
+        "courseName": "OK",
+        "description": "French Alps downhill course",
+        "verticalDrop": 876,
+        "courseLength": 3051,
+        "maxGradient": 71,
+        "characteristics": ["alpine", "technical", "varied", "french"]
+      }
+    ],
+    "superG": [
+      {
+        "name": "Sölden",
+        "country": "Austria",
+        "courseName": "Rettenbach Glacier",
+        "description": "Glacier racing, traditional season opener",
+        "verticalDrop": 565,
+        "courseLength": 1340,
+        "maxGradient": 64,
+        "characteristics": ["glacier", "opener", "technical", "altitude"]
+      },
+      {
+        "name": "St. Moritz",
+        "country": "Switzerland",
+        "courseName": "Corviglia",
+        "description": "High-altitude racing in the Engadin",
+        "verticalDrop": 520,
+        "courseLength": 1510,
+        "maxGradient": 51,
+        "characteristics": ["altitude", "fast", "scenic", "luxury"]
+      },
+      {
+        "name": "Cortina d'Ampezzo",
+        "country": "Italy",
+        "courseName": "Olympia delle Tofane",
+        "description": "Olympic venue in the Dolomites",
+        "verticalDrop": 874,
+        "courseLength": 2810,
+        "maxGradient": 73,
+        "characteristics": ["olympic", "dolomites", "scenic", "technical"]
+      },
+      {
+        "name": "Crans Montana",
+        "country": "Switzerland",
+        "courseName": "Mont Lachaux",
+        "description": "Scenic Alpine course with panoramic views",
+        "verticalDrop": 650,
+        "courseLength": 2134,
+        "maxGradient": 57,
+        "characteristics": ["scenic", "fast", "wide", "panoramic"]
+      },
+      {
+        "name": "Beaver Creek",
+        "country": "USA",
+        "courseName": "Birds of Prey",
+        "description": "Colorado Super G course",
+        "verticalDrop": 518,
+        "courseLength": 1608,
+        "maxGradient": 68,
+        "characteristics": ["altitude", "fast", "american", "wide"]
+      },
+      {
+        "name": "Bormio",
+        "country": "Italy",
+        "courseName": "Stelvio",
+        "description": "Technical Super G on Stelvio",
+        "verticalDrop": 650,
+        "courseLength": 1950,
+        "maxGradient": 58,
+        "characteristics": ["technical", "varied", "challenging", "alpine"]
+      }
+    ],
+    "giantSlalom": [
+      {
+        "name": "Sölden",
+        "country": "Austria",
+        "courseName": "Rettenbach Glacier",
+        "description": "Traditional season opener on glacier",
+        "verticalDrop": 450,
+        "courseLength": 1180,
+        "maxGradient": 57,
+        "characteristics": ["glacier", "opener", "technical", "altitude"]
+      },
+      {
+        "name": "Alta Badia",
+        "country": "Italy",
+        "courseName": "Gran Risa",
+        "description": "Steep and technical Gran Risa course",
+        "verticalDrop": 465,
+        "courseLength": 1130,
+        "maxGradient": 61,
+        "characteristics": ["steep", "technical", "challenging", "dolomites"]
+      },
+      {
+        "name": "Adelboden",
+        "country": "Switzerland",
+        "courseName": "Chuenisbärgli",
+        "description": "Steep technical course in the Bernese Oberland",
+        "verticalDrop": 480,
+        "courseLength": 1050,
+        "maxGradient": 67,
+        "characteristics": ["steep", "technical", "challenging", "classic"]
+      },
+      {
+        "name": "Åre",
+        "country": "Sweden",
+        "courseName": "Olympia",
+        "description": "Scandinavian racing venue",
+        "verticalDrop": 380,
+        "courseLength": 1240,
+        "maxGradient": 52,
+        "characteristics": ["scandinavian", "flowing", "fast", "wide"]
+      },
+      {
+        "name": "Courchevel",
+        "country": "France",
+        "courseName": "Emile Allais",
+        "description": "French Alps giant slalom",
+        "verticalDrop": 400,
+        "courseLength": 1100,
+        "maxGradient": 58,
+        "characteristics": ["alpine", "technical", "french", "varied"]
+      },
+      {
+        "name": "Kranjska Gora",
+        "country": "Slovenia",
+        "courseName": "Podkoren",
+        "description": "Technical course in the Julian Alps",
+        "verticalDrop": 350,
+        "courseLength": 1050,
+        "maxGradient": 54,
+        "characteristics": ["technical", "challenging", "alpine", "traditional"]
+      },
+      {
+        "name": "Hafjell",
+        "country": "Norway",
+        "courseName": "Olympia",
+        "description": "Norwegian giant slalom venue",
+        "verticalDrop": 320,
+        "courseLength": 980,
+        "maxGradient": 48,
+        "characteristics": ["scandinavian", "flowing", "wide", "olympic"]
+      },
+      {
+        "name": "Copper Mountain",
+        "country": "USA",
+        "courseName": "Ptarmigan",
+        "description": "High-altitude racing in Colorado",
+        "verticalDrop": 290,
+        "courseLength": 920,
+        "maxGradient": 45,
+        "characteristics": ["altitude", "american", "wide", "fast"]
+      }
+    ],
+    "slalom": [
+      {
+        "name": "Levi",
+        "country": "Finland",
+        "courseName": "Levi Black",
+        "description": "Arctic Circle racing under lights",
+        "verticalDrop": 170,
+        "courseLength": 500,
+        "maxGradient": 28,
+        "characteristics": ["arctic", "lights", "tight", "rhythm"]
+      },
+      {
+        "name": "Madonna di Campiglio",
+        "country": "Italy",
+        "courseName": "3-Tre",
+        "description": "Famous night slalom spectacle",
+        "verticalDrop": 185,
+        "courseLength": 520,
+        "maxGradient": 32,
+        "characteristics": ["night", "spectacle", "steep", "technical"]
+      },
+      {
+        "name": "Schladming",
+        "country": "Austria",
+        "courseName": "Planai",
+        "description": "Night slalom with incredible atmosphere",
+        "verticalDrop": 200,
+        "courseLength": 570,
+        "maxGradient": 35,
+        "characteristics": ["night", "atmosphere", "steep", "challenging"]
+      },
+      {
+        "name": "Flachau",
+        "country": "Austria",
+        "courseName": "Hermann Maier Weltcupstrecke",
+        "description": "Night slalom in Salzburg region",
+        "verticalDrop": 190,
+        "courseLength": 540,
+        "maxGradient": 31,
+        "characteristics": ["night", "technical", "rhythm", "austrian"]
+      },
+      {
+        "name": "Kitzbühel",
+        "country": "Austria",
+        "courseName": "Ganslernhang",
+        "description": "Technical slalom on the Ganslernhang",
+        "verticalDrop": 210,
+        "courseLength": 580,
+        "maxGradient": 38,
+        "characteristics": ["technical", "steep", "challenging", "legendary"]
+      },
+      {
+        "name": "Soldeu",
+        "country": "Andorra",
+        "courseName": "Avet",
+        "description": "Andorra's World Cup slalom venue",
+        "verticalDrop": 175,
+        "courseLength": 510,
+        "maxGradient": 29,
+        "characteristics": ["pyrenees", "technical", "challenging", "unique"]
+      },
+      {
+        "name": "Gurgl",
+        "country": "Austria",
+        "courseName": "Kirchenkarbahn",
+        "description": "High-altitude slalom venue",
+        "verticalDrop": 160,
+        "courseLength": 480,
+        "maxGradient": 27,
+        "characteristics": ["altitude", "glacier", "technical", "early_season"]
+      },
+      {
+        "name": "Wengen",
+        "country": "Switzerland",
+        "courseName": "Männlichen",
+        "description": "Traditional Swiss slalom venue",
+        "verticalDrop": 195,
+        "courseLength": 550,
+        "maxGradient": 33,
+        "characteristics": ["traditional", "technical", "swiss", "challenging"]
+      },
+      {
+        "name": "Kranjska Gora",
+        "country": "Slovenia",
+        "courseName": "Podkoren",
+        "description": "Slovenian slalom in the Julian Alps",
+        "verticalDrop": 180,
+        "courseLength": 530,
+        "maxGradient": 30,
+        "characteristics": ["alpine", "technical", "traditional", "challenging"]
+      }
+    ]
+  },
+  "venueCharacteristics": {
+    "altitude": "High elevation racing with thinner air",
+    "glacier": "Racing on permanent snow and ice",
+    "night": "Floodlit evening races with special atmosphere",
+    "steep": "Extreme gradients requiring technical precision",
+    "technical": "Demanding course layout with challenging turns",
+    "fast": "High-speed sections with wide-open terrain",
+    "jumps": "Significant airtime sections",
+    "scenic": "Spectacular mountain views and surroundings",
+    "olympic": "Venue has hosted Olympic competitions",
+    "legendary": "Historic venue with decades of racing tradition",
+    "challenging": "Difficult course that tests all skiing abilities"
+  }
+}
